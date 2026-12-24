@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi laboratorio IP</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 40px 15px;
+  background: #101827;
+  color: white;
+}
+button {
+  padding: 14px 22px;
+  background: #2878ff;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+
+<h1>Mi laboratorio IP</h1>
+<p>Esta herramienta consulta tu IP pública.</p>
+<p>Al continuar, aceptás consultar ese dato mediante un servicio externo.</p>
+
+<button onclick="consultar()">Consultar mi IP</button>
+
+<h2 id="resultado">Esperando...</h2>
+
+<script>
+async function consultar() {
+  const resultado = document.getElementById("resultado");
+  resultado.textContent = "Consultando...";
+  try {
+    const respuesta = await fetch("https://api.ipify.org?format=json");
+    const datos = await respuesta.json();
+    resultado.textContent = datos.ip;
+  } catch {
+    resultado.textContent = "No se pudo consultar.";
+  }
+}
+</script>
+
+</body>
+</html>
